@@ -1,0 +1,9 @@
+# File hasil compile
+/bin/
+main
+
+# File environment variables (SANGAT PENTING!)
+.env
+
+# Folder dependensi Go
+vendor/
