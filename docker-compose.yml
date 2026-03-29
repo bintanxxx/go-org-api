@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: org_postgres_db
+    restart: always
+    # Membaca environment dari file .env yang tadi kita buat
+    env_file:
+      - .env
+    # Memasukkan nilai dari .env ke konfigurasi internal PostgreSQL
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      # Port luar (komputer kita) : Port dalam (di dalam docker)
+      - "5432:5432"
+    volumes:
+      # Menyimpan data secara permanen agar tidak hilang saat docker dimatikan
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
