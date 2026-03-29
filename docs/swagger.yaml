@@ -1,0 +1,65 @@
+openapi: 3.0.0
+info:
+  title: Organization Member Registration API
+  description: REST API sederhana untuk mengelola pendaftaran anggota organisasi menggunakan arsitektur modular.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api
+    description: Local Development Server
+paths:
+  /members:
+    post:
+      summary: Mendaftarkan anggota baru
+      description: Endpoint untuk memasukkan data anggota baru ke dalam database PostgreSQL.
+      tags:
+        - Members
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - institution
+              properties:
+                name:
+                  type: string
+                  example: Bintang Adji Pratama
+                email:
+                  type: string
+                  example: bintang.adji@example.com
+                institution:
+                  type: string
+                  example: Universitas Sriwijaya
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Pendaftaran berhasil!
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                      email:
+                        type: string
+                      institution:
+                        type: string
+                      created_at:
+                        type: string
+                        format: date-time
+        "400":
+          description: Bad Request (Format data tidak valid)
+        "500":
+          description: Internal Server Error

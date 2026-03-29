@@ -1,0 +1,34 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-1234-56789abcdef0",
+    "name": "Organization API - Member Registration",
+    "description": "Collection API untuk sistem pendaftaran anggota organisasi kampus.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register New Member",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Bintang Adji Pratama\",\n    \"email\": \"bintang.adji@example.com\",\n    \"institution\": \"Universitas Sriwijaya\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/members",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "members"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
